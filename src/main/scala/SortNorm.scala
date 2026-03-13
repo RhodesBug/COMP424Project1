@@ -38,16 +38,25 @@ object NameOrdering extends Ordering[SearchedWebPage] {
 }
 
 object ArithmeticOrdering extends Ordering[SearchedWebPage] {
-    // TODO: implement an actual comparison based on Arithmetic means of weight and textmatch
-    def compare(a: SearchedWebPage, b: SearchedWebPage): Int = 0
+    def compare(a: SearchedWebPage, b: SearchedWebPage): Int =
+        val meanA = (a.weight + a.textmatch) / 2.0
+        val meanB = (b.weight + b.textmatch) / 2.0
+        meanA.compareTo(meanB)
 }
 
 object GeometricOrdering extends Ordering[SearchedWebPage] {
-    // TODO: implement an actual comparison based on Geometric means of weight and textmatch
-    def compare(a: SearchedWebPage, b: SearchedWebPage): Int = 0
+    def compare(a: SearchedWebPage, b: SearchedWebPage): Int =
+        val meanA = math.sqrt(a.weight * a.textmatch)
+        val meanB = math.sqrt(b.weight * b.textmatch)
+        meanA.compareTo(meanB)
 }
 
 object HarmonicOrdering extends Ordering[SearchedWebPage] {
-    // TODO: implement an actual comparison based on Harmonic means of weight and textmatch
-    def compare(a: SearchedWebPage, b: SearchedWebPage): Int = 0
+    def compare(a: SearchedWebPage, b: SearchedWebPage): Int =
+        def harmonicMean(x: Double, y: Double): Double =
+            if x + y == 0.0 then 0.0
+            else 2.0 * x * y / (x + y)
+        val meanA = harmonicMean(a.weight, a.textmatch)
+        val meanB = harmonicMean(b.weight, b.textmatch)
+        meanA.compareTo(meanB)
 }
